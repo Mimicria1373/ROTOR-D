@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Калибровка Pluto+ встроенными средствами приложения.
-
-Процедуры:
-  1. Шум по gain (авто)      — генератор ВЫКЛ: уровень шумового пола на каждом gain.
-  2. Разбор по gain (авто)   — генератор ВКЛ: пик тона на каждом gain,
-                               детекция клиппинга, рекомендация рабочего gain.
-  3. Линейность (ручная)     — генератор ВКЛ: измерение на каждом нажатии,
-                               проверка «+10 дБ на входе = +10 дБ на выходе».
-  4. Частота (ручная)        — генератор ВКЛ: отклик по частоте с шагом 10 МГц.
-
-Измерения выполняются в рабочем потоке, результаты — в очереди -> GUI.
-"""
+# ROTOR-D — измерение диаграммы направленности антенн
+# Copyright (C) 2026  <Mimicria>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 import csv
 import queue
 import threading
