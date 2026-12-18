@@ -1,27 +1,18 @@
-#!/usr/bin/env python3
-"""Калибровка Pluto+ (AD9361) генератором с известной мощностью.
-
-Три процедуры в одном скрипте:
-  1. Разбор по gain     — фиксированная мощность на входе, gain 0..70:
-                          находит зону клиппинга и рекомендует рабочий gain.
-  2. Линейность по мощности — фиксированный gain, уровень генератора
-                          меняется с шагом 10 дБ: проверяет 1:1 (dBFS/dBm).
-  3. Частотный отклик   — фиксированные gain/мощность, частота 2300..2400 МГц.
-
-DSP-ядро то же, что в ROTOR-D (окно Ханна, FFT, отслеживание пика),
-поэтому результаты прямо переносимы на измерения ДН.
-
-Запуск:
-  python3 calibrate_pluto.py --uri ip:192.168.2.14 --freq 2350.5e6 \
-      --gen-dbm -20 --atten-db 30
-
---gen-dbm   уровень генератора на его выходе, dBm
---atten-db  суммарные потери кабеля/аттенюаторов между генератором и Pluto, dB
-            (тогда P_in = gen-dbm - atten-db). Если уровень известен уже на
-            входе Pluto — укажите --atten-db 0.
-
-Результаты: CSV-файл calib_<время>.csv + сводка на экране.
-"""
+# ROTOR-D — измерение диаграммы направленности антенн
+# Copyright (C) 2026  <Mimicria>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 import argparse
 import csv
 import sys
